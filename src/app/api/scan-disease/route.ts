@@ -1,19 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-// Models are tried in order. If one fails (API error, quota, empty response or
-// invalid JSON), the next model in the list is used automatically.
-const MODELS = [
-  'gemini-4-hydrogen',
-  'gemini-3.5-flash-lite',
-  'gemini-omni-1.2-flash',
-];
-
-const PROMPT = `You are an expert agricultural pathologist. Analyze this crop image for diseases, pests, or nutrient deficiencies. Respond ONLY in valid JSON format: { "cropIdentified": "string", "diseaseName": "string or Healthy", "cause": "Fungal|Bacterial|Viral|Pest|Nutrient|Healthy", "confidence": "High|Medium|Low", "description": "string", "organicRemedies": ["string"], "chemicalRemedies": ["string"], "preventionTips": ["string"] }`;
+// Using the latest recommended model by Google API
+const MODEL_NAME = 'gemini-4-neon';
 
 export async function POST(request: NextRequest) {
   try {
     const { imageBase64, mimeType } = await request.json();
-
+    
     let apiKey = process.env.GEMINI_API_KEY || '';
     apiKey = apiKey.replace(/['"\n\r]/g, '').trim();
 
@@ -24,86 +17,62 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'No image provided' }, { status: 400 });
     }
 
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${apiKey}`;
+    
+    const prompt = `You are an expert agricultural pathologist. Analyze this crop image for diseases, pests, or nutrient deficiencies. Respond ONLY in valid JSON format: { "cropIdentified": "string", "diseaseName": "string or Healthy", "cause": "Fungal|Bacterial|Viral|Pest|Nutrient|Healthy", "confidence": "High|Medium|Low", "description": "string", "organicRemedies": ["string"], "chemicalRemedies": ["string"], "preventionTips": ["string"] }`;
+
     const payload = {
       contents: [{
         parts: [
-          { text: PROMPT },
+          { text: prompt },
           { inline_data: { mime_type: mimeType || 'image/jpeg', data: imageBase64 } }
         ]
       }]
     };
 
-    let lastError = 'Analysis failed';
-    let lastStatus = 500;
-    let quotaExceeded = false;
+    console.log(`📡 Sending request to ${MODEL_NAME}...`);
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
 
-    // Try each model until one returns a usable diagnosis.
-    for (const model of MODELS) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-
-      try {
-        console.log(`📡 Trying ${model}...`);
-        const response = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        if (!response.ok) {
-          const err = await response.json().catch(() => ({}));
-          const message = err.error?.message || `Request failed with status ${response.status}`;
-          console.error(`❌ ${model} failed:`, message);
-
-          lastError = message;
-          lastStatus = response.status;
-          if (response.status === 429 || err.error?.code === 429 || message.toLowerCase().includes('quota')) {
-            quotaExceeded = true;
+    if (!response.ok) {
+      const err = await response.json();
+      console.error('❌ API Error:', err);
+      
+      // Handle quota exceeded gracefully
+      if (err.error?.message?.includes('quota') || err.error?.code === 429) {
+        return NextResponse.json({
+          error: 'API Quota Exceeded',
+          details: 'You have reached the free tier limit for today.',
+          fallback: {
+            cropIdentified: "Unknown (Rate Limited)",
+            diseaseName: "Rate Limited",
+            cause: "Healthy",
+            confidence: "Low",
+            description: "The AI service quota has been reached for today. Please try again tomorrow or use a different API key.",
+            organicRemedies: ["Wait for quota to reset (usually midnight PT)", "Check Google AI Studio for limits"],
+            chemicalRemedies: [],
+            preventionTips: ["Monitor API usage in Google Cloud Console", "Consider upgrading to a paid tier"]
           }
-          continue; // fall back to the next model
-        }
-
-        const data = await response.json();
-        const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-
-        if (!text) {
-          console.error(`❌ ${model} returned no text.`);
-          lastError = 'No response text returned from the model.';
-          lastStatus = 502;
-          continue;
-        }
-
-        // Clean up markdown formatting and validate the JSON.
-        const cleanText = text.replace(/^```json\n|\n```$/g, '').trim();
-        const result = JSON.parse(cleanText);
-        console.log(`✅ Diagnosis complete using ${model}`);
-        return NextResponse.json({ ...result, model });
-      } catch (error: any) {
-        console.error(`❌ ${model} error:`, error.message);
-        lastError = error.message || 'Analysis failed';
-        lastStatus = 502;
-        continue; // fall back to the next model
+        }, { status: 429 });
       }
+      
+      throw new Error(err.error?.message || 'Failed to generate content');
     }
 
-    // All models failed — return a quota-friendly response when relevant.
-    if (quotaExceeded) {
-      return NextResponse.json({
-        error: 'API Quota Exceeded',
-        details: 'You have reached the free tier limit for today.',
-        fallback: {
-          cropIdentified: 'Unknown (Rate Limited)',
-          diseaseName: 'Rate Limited',
-          cause: 'Healthy',
-          confidence: 'Low',
-          description: 'The AI service quota has been reached for today. Please try again tomorrow or use a different API key.',
-          organicRemedies: ['Wait for quota to reset (usually midnight PT)', 'Check Google AI Studio for limits'],
-          chemicalRemedies: [],
-          preventionTips: ['Monitor API usage in Google Cloud Console', 'Consider upgrading to a paid tier']
-        }
-      }, { status: 429 });
+    const data = await response.json();
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    
+    if (!text) {
+      throw new Error('No response text returned from the model.');
     }
+    
+    // Clean up markdown formatting
+    const cleanText = text.replace(/^```json\n|\n```$/g, '').trim();
+    return NextResponse.json(JSON.parse(cleanText));
 
-    return NextResponse.json({ error: lastError, modelsTried: MODELS }, { status: lastStatus });
   } catch (error: any) {
     console.error('❌ Scan Failed:', error.message);
     return NextResponse.json({ error: error.message || 'Analysis failed' }, { status: 500 });
