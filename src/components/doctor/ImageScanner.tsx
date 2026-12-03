@@ -65,7 +65,7 @@ export function ImageScanner() {
       
       setResult(data);
     } catch (err: any) {
-      setError(err.message || 'Failed to connect to AI scanner. Please try again.');
+      setError(err.message || 'Failed to connect to the scanner. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -90,7 +90,7 @@ export function ImageScanner() {
             </div>
             <h3 className="font-display font-bold text-xl text-leaf-800 mb-2">Upload Crop Image</h3>
             <p className="text-sm text-leaf-600 mb-4 max-w-sm">
-              Take a clear photo of the affected leaf, fruit, or stem. Our AI will analyze it instantly.
+              Take a clear photo of the affected leaf, fruit, or stem.
             </p>
             <Button variant="primary">
               <Scan className="w-4 h-4 mr-2" /> Choose Image
@@ -111,7 +111,7 @@ export function ImageScanner() {
         <Card className="p-8 text-center">
           <Loader2 className="w-10 h-10 text-leaf-600 animate-spin mx-auto mb-4" />
           <h3 className="font-display font-bold text-lg text-leaf-800">Analyzing Image...</h3>
-          <p className="text-sm text-leaf-600">Our AI pathologist is examining the details.</p>
+          <p className="text-sm text-leaf-600">Examining the image for visible signs.</p>
         </Card>
       )}
 

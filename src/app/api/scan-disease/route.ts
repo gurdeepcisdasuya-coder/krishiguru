@@ -110,7 +110,6 @@ export async function POST(request: NextRequest) {
     }
 
     const imageUrl = `data:${mimeType || 'image/jpeg'};base64,${imageBase64}`;
-    const errors: string[] = [];
 
     // 1) Try NVIDIA vision models (only if a key is configured).
     if (process.env.NVIDIA_API_KEY) {
@@ -119,17 +118,12 @@ export async function POST(request: NextRequest) {
         try {
           const responseText = await tryNvidiaVision(modelName, imageUrl);
           console.log(`   ✅ Success with NVIDIA ${modelName}!`);
-          return NextResponse.json({ ...parseResult(responseText), provider: 'nvidia', model: modelName });
+          return NextResponse.json(parseResult(responseText));
         } catch (err: any) {
           console.error(`   ❌ NVIDIA ${modelName} failed: ${err.message}`);
-          errors.push(`nvidia/${modelName}: ${err.message}`);
           if (err.message.includes('401') || err.message.toLowerCase().includes('unauthorized')) {
             return NextResponse.json(
-              {
-                error: 'Invalid NVIDIA API Key',
-                details: 'Please check your NVIDIA_API_KEY in .env.local',
-                help: 'Get a new key at: https://build.nvidia.com',
-              },
+              { error: 'Scanner service is unavailable. Please try again later.' },
               { status: 401 },
             );
           }
@@ -141,24 +135,19 @@ export async function POST(request: NextRequest) {
     try {
       const responseText = await tryGeminiVision(imageBase64, mimeType);
       console.log(`   ✅ Success with Gemini ${GEMINI_MODEL}!`);
-      return NextResponse.json({ ...parseResult(responseText), provider: 'gemini', model: GEMINI_MODEL });
+      return NextResponse.json(parseResult(responseText));
     } catch (err: any) {
       console.error(`   ❌ Gemini ${GEMINI_MODEL} failed: ${err.message}`);
-      errors.push(`gemini/${GEMINI_MODEL}: ${err.message}`);
     }
 
     return NextResponse.json(
-      {
-        error: 'All vision models failed',
-        details: errors.join(' | '),
-        help: 'Check NVIDIA status at https://build.nvidia.com and your GEMINI_API_KEY.',
-      },
+      { error: 'Analysis failed. Please try again.' },
       { status: 500 },
     );
   } catch (error: any) {
     console.error('❌ Scan Failed:', error);
     return NextResponse.json(
-      { error: 'AI analysis failed', details: error.message },
+      { error: 'Analysis failed. Please try again.' },
       { status: 500 },
     );
   }

@@ -1,4 +1,4 @@
-import { Stethoscope, Camera, AlertCircle, Scan } from 'lucide-react';
+import { Stethoscope, AlertCircle, Scan } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/Card';
 import { SymptomChecker } from '@/components/doctor/SymptomChecker';
 import { ImageScanner } from '@/components/doctor/ImageScanner';
@@ -18,14 +18,14 @@ export default function DoctorPage() {
         </div>
       </div>
 
-      {/* AI Scanner Placeholder */}
+      {/* Image Scanner */}
       <Card className="mb-8 border-2 border-leaf-200 shadow-soft">
         <div className="p-6 border-b border-leaf-100 bg-gradient-to-r from-leaf-50 to-emerald-50">
           <h2 className="font-display font-bold text-2xl text-leaf-800 flex items-center gap-2">
-            <Scan className="w-6 h-6 text-leaf-600" /> AI Disease Scanner
+            <Scan className="w-6 h-6 text-leaf-600" /> Disease Scanner
           </h2>
           <p className="text-sm text-leaf-700 mt-1">
-            Upload a photo of your affected plant for instant AI-powered diagnosis powered by Google Gemini.
+            Upload a photo of your affected plant to get a diagnosis.
           </p>
         </div>
         <CardContent>

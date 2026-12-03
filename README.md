@@ -2,7 +2,7 @@
 
 **Your Digital Farming Companion** — a complete decision-support web app for new and beginning farmers.
 
-KrishiGuru brings crop knowledge, AI-powered disease diagnosis, irrigation/fertilizer planning, government scheme guidance, and a learning academy together in one clean, mobile-friendly interface.
+KrishiGuru brings crop knowledge, disease diagnosis, irrigation/fertilizer planning, government scheme guidance, and a learning academy together in one clean, mobile-friendly interface.
 
 [![Next.js](https://img.shields.io/badge/Next.js-14.2.5-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-18.3.1-61DAFB?logo=react&logoColor=black)](https://react.dev/)
@@ -15,7 +15,7 @@ KrishiGuru brings crop knowledge, AI-powered disease diagnosis, irrigation/ferti
 
 - **🌾 Crop Encyclopedia** — 100 crop profiles covering cereals, pulses, oilseeds, vegetables, fruits, spices, and cash crops. Each profile includes sowing/harvest seasons, soil and climate requirements, seed rate, spacing, growth stages, irrigation schedules, fertilizer plans, and spray guidance.
 - **🩺 Plant Doctor** — Diagnose crop problems two ways:
-  - **AI Disease Scanner** powered by Google Gemini — upload a photo and get the crop, disease, cause, confidence, and organic/chemical remedies.
+  - **Image Disease Scanner** — upload a photo and get the crop, disease, cause, confidence, and organic/chemical remedies.
   - **Interactive Symptom Checker** — filter by affected crop, plant part, and symptoms to find matching diseases.
 - **📅 Smart Farm Planner** — Add crops with a planting date and auto-generate a task calendar for irrigation, fertilizer, and spraying. Track and tick off tasks; data persists in your browser.
 - **🏛️ Subsidy & Scheme Calculator** — Check eligibility for schemes like PM-KISAN, Soil Health Card, and crop insurance based on state, land size, and crop category.
@@ -38,7 +38,6 @@ KrishiGuru brings crop knowledge, AI-powered disease diagnosis, irrigation/ferti
 | Language | TypeScript |
 | UI | React 18, Tailwind CSS 3, Lucide icons |
 | State | Zustand (with `localStorage` persistence) |
-| AI | Google Gemini API |
 | Utilities | date-fns, clsx |
 | Deployment | Vercel (serverless API routes) |
 
@@ -57,13 +56,12 @@ krishiguru/
 │   │   ├── layout.tsx          # Root layout
 │   │   ├── academy/            # Learning academy
 │   │   ├── crops/              # Crop encyclopedia + [slug] detail pages
-│   │   ├── doctor/             # Plant doctor (AI scanner + symptom checker)
+│   │   ├── doctor/             # Plant doctor (image scanner + symptom checker)
 │   │   ├── planner/            # Farm planner & task calendar
 │   │   ├── schemes/            # Subsidy calculator
 │   │   ├── doctors/            # Agricultural experts directory
 │   │   └── api/
-│   │       ├── scan-disease/   # Gemini vision diagnosis endpoint
-│   │       └── check-models/   # Gemini model availability check
+│   │       └── scan-disease/   # Image diagnosis endpoint
 │   ├── components/
 │   │   ├── academy/  crops/  doctor/  home/  layout/  planner/  ui/  weather/
 │   │   └── layout/CustomCursor.tsx  # Animated desktop cursor
@@ -88,7 +86,7 @@ krishiguru/
 ### Prerequisites
 
 - Node.js 18+ and npm
-- A Google Gemini API key ([get one free](https://aistudio.google.com/app/apikey))
+- API keys for the disease scanner (see [Environment Variables](#-environment-variables))
 
 ### Installation
 
@@ -107,6 +105,7 @@ cp .env.example .env.local
 Open `.env.local` and add your key:
 
 ```env
+NVIDIA_API_KEY=your_nvidia_api_key_here
 GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
@@ -133,7 +132,8 @@ Open [http://localhost:3000](http://localhost:3000).
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `GEMINI_API_KEY` | Google Gemini API key used by the AI disease scanner | Yes (for AI scanner) |
+| `NVIDIA_API_KEY` | API key used by the image-based disease scanner | Yes (for scanner) |
+| `GEMINI_API_KEY` | Fallback API key for the disease scanner | Optional |
 
 > ⚠️ **Never commit `.env.local`.** It is already excluded via `.gitignore`. Use `.env.example` as the template.
 
