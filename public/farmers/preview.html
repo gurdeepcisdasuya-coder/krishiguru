@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farmer Images Preview</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #fafaf9; }
+        .info { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .circle { width: 150px; height: 150px; border-radius: 50%; border: 4px solid white; 
+                  box-shadow: 0 4px 6px rgba(0,0,0,0.1); overflow: hidden; display: inline-block; 
+                  margin: 10px; background: #e2e8f0; }
+        .circle img { width: 100%; height: 100%; object-fit: cover; }
+    </style>
+</head>
+<body>
+    <div class="info">
+        <h2>📸 Farmer Images Setup</h2>
+        <p><strong>Step 1:</strong> Place your farmer images in this folder</p>
+        <p><strong>Step 2:</strong> Recommended size: 400x400 pixels (square)</p>
+        <p><strong>Step 3:</strong> Supported formats: JPG, PNG, WebP</p>
+        <p><strong>Step 4:</strong> The slideshow will auto-detect images named:</p>
+        <code>farmer-1.jpg, farmer-2.jpg, farmer-3.jpg, etc.</code>
+        <p style="margin-top: 20px;"><strong>Current images in folder:</strong></p>
+        <div id="imageList"></div>
+    </div>
+    
+    <h3>Preview (circles will look like this):</h3>
+    <div class="circle"><div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#64748b;">No Image</div></div>
+    <div class="circle"><div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#64748b;">No Image</div></div>
+    <div class="circle"><div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#64748b;">No Image</div></div>
+    <div class="circle"><div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#64748b;">No Image</div></div>
+    
+    <script>
+        // List files in this directory (browser can't do this, so manual check)
+        document.getElementById('imageList').innerHTML = 
+            '<p style="color: #64748b;">Check this folder manually for your images.</p>';
+    </script>
+</body>
+</html>

@@ -9,21 +9,21 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', children, ...props }, ref) => {
     const variants = {
-      primary: 'bg-gradient-to-r from-leaf-600 to-leaf-700 hover:from-leaf-700 hover:to-leaf-800 text-white shadow-lg shadow-leaf-200',
-      secondary: 'bg-gradient-to-r from-soil-500 to-soil-600 hover:from-soil-600 hover:to-soil-700 text-white shadow-lg shadow-soil-200',
-      outline: 'border-2 border-leaf-600 text-leaf-700 hover:bg-leaf-50 bg-white',
-      ghost: 'text-leaf-700 hover:bg-leaf-50',
+      primary: 'bg-leaf-800 hover:bg-leaf-900 text-white shadow-xs',
+      secondary: 'bg-soil-800 hover:bg-soil-900 text-white shadow-xs',
+      outline: 'border border-soil-300 bg-white text-soil-800 hover:bg-soil-50 hover:border-soil-400',
+      ghost: 'text-soil-600 hover:bg-soil-100 hover:text-soil-900',
     };
     const sizes = {
       sm: 'px-3 py-1.5 text-sm',
-      md: 'px-5 py-2.5 text-base',
-      lg: 'px-6 py-3.5 text-lg',
+      md: 'px-4 py-2 text-sm font-medium',
+      lg: 'px-6 py-2.5 text-base font-medium',
     };
     return (
       <button
         ref={ref}
         className={cn(
-          'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-300 active:scale-95 hover:scale-[1.02] disabled:opacity-50 disabled:pointer-events-none min-h-[44px] cursor-pointer',
+          'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-600 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]',
           variants[variant],
           sizes[size],
           className,

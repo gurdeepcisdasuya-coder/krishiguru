@@ -20,10 +20,12 @@ KrishiGuru brings crop knowledge, AI-powered disease diagnosis, irrigation/ferti
 - **📅 Smart Farm Planner** — Add crops with a planting date and auto-generate a task calendar for irrigation, fertilizer, and spraying. Track and tick off tasks; data persists in your browser.
 - **🏛️ Subsidy & Scheme Calculator** — Check eligibility for schemes like PM-KISAN, Soil Health Card, and crop insurance based on state, land size, and crop category.
 - **🎓 Beginner's Academy** — 18 bite-sized articles on soil, water, pests, safety, tools, and sustainable farming, with visual guides, FAQs, and embedded videos.
-- **💬 Ask an Expert (Forum)** — A community Q&A space where farmers can post questions and receive answers.
+- **🩻 Consult Experts** — An agricultural experts directory listing certified agronomists and plant pathologists, with search, specialization filters, institute/location details, experience, ratings, consultation fees, and availability.
+- **🌾 Farmer Story Slideshow** — A rotating gallery of farmer photos in the home hero that automatically cycles every 60 seconds.
 - **🌦️ Weather Widget** — Weather-based farming hints right on the home page.
-- **🌐 Multi-language support** — English and Hindi translations with scaffolding for Punjabi, Telugu, Tamil, and Marathi.
+- **🌐 i18n scaffolding** — Translation structure for English and Hindi (with placeholders for Punjabi, Telugu, Tamil, and Marathi).
 - **📱 Mobile-first & PWA-ready** — Responsive layout, mobile navigation, web manifest, and static export support (ready for Capacitor APK wrapping).
+- **🎨 Polished design system** — Warm stone background, deep forest-green and slate palette, restyled buttons/cards, subtle entrance animations, and a custom animated cursor on desktop.
 - **🔖 Bookmarks** — Save crops for quick access.
 
 ---
@@ -46,7 +48,9 @@ KrishiGuru brings crop knowledge, AI-powered disease diagnosis, irrigation/ferti
 
 ```
 krishiguru/
-├── public/                     # Static assets & web manifest
+├── public/
+│   ├── farmers/                # Farmer photos for the home hero slideshow
+│   └── manifest.json           # PWA web manifest
 ├── src/
 │   ├── app/
 │   │   ├── page.tsx            # Home / landing page
@@ -56,12 +60,13 @@ krishiguru/
 │   │   ├── doctor/             # Plant doctor (AI scanner + symptom checker)
 │   │   ├── planner/            # Farm planner & task calendar
 │   │   ├── schemes/            # Subsidy calculator
-│   │   ├── forum/              # Community Q&A
+│   │   ├── doctors/            # Agricultural experts directory
 │   │   └── api/
 │   │       ├── scan-disease/   # Gemini vision diagnosis endpoint
 │   │       └── check-models/   # Gemini model availability check
 │   ├── components/
-│   │   ├── academy/  crops/  doctor/  layout/  planner/  ui/  weather/
+│   │   ├── academy/  crops/  doctor/  home/  layout/  planner/  ui/  weather/
+│   │   └── layout/CustomCursor.tsx  # Animated desktop cursor
 │   ├── data/
 │   │   ├── crops-database.ts   # 100 crop profiles
 │   │   ├── diseases-database.ts# 17 disease guides

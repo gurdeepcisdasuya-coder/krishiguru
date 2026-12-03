@@ -1,14 +1,14 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Leaf, Calculator, MessageCircle, GraduationCap } from 'lucide-react';
+import { Home, Leaf, Calculator, Stethoscope, GraduationCap } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const items = [
   { href: '/', label: 'Home', icon: Home },
   { href: '/crops', label: 'Crops', icon: Leaf },
   { href: '/schemes', label: 'Schemes', icon: Calculator },
-  { href: '/forum', label: 'Forum', icon: MessageCircle },
+  { href: '/doctors', label: 'Doctors', icon: Stethoscope },
   { href: '/academy', label: 'Academy', icon: GraduationCap },
 ];
 

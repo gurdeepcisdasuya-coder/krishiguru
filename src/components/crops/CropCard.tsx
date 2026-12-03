@@ -43,12 +43,12 @@ export function CropCard({ crop, index = 0 }: CropCardProps) {
   return (
     <Card className={`group hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 border border-gray-100 bg-white overflow-hidden animate-fade-in-up ${delayClass}`}>
       {/* Vibrant Gradient Header */}
-      <div className={`h-44 relative overflow-hidden flex items-center justify-center bg-gradient-to-br ${gradientClass}`}>
+      <div className={`h-40 relative overflow-hidden flex items-center justify-center bg-gradient-to-br ${gradientClass}`}>
         {/* Animated Background Pattern */}
         <div className="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+CjxwYXRoIGQ9Ik0wIDQwIEw0MCAwIEgyMCBMMCAyMCBNMjAgNDAgTDQwIDIwIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiLz4KPC9zdmc+')] group-hover:scale-110 transition-transform duration-700" />
         
         {/* Large, animated Emoji */}
-        <span className="text-7xl drop-shadow-lg group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 select-none z-10">
+        <span className="text-6xl group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 select-none z-10">
           {crop.emoji}
         </span>
         

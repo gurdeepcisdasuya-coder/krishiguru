@@ -2,95 +2,98 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --color-bg: #faf7f0;
-  --mouse-x: 50vw;
-  --mouse-y: 50vh;
+  --color-bg: #fafaf9;
+  --cursor-x: 0px;
+  --cursor-y: 0px;
 }
 
 html {
   scroll-behavior: smooth;
-  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   background: var(--color-bg);
-  color: #1f3a0e;
+  color: #0f172a;
   font-family: 'Inter', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  cursor: none !important; /* Hide default cursor */
 }
 
-/* Interactive Mouse Spotlight */
+/* Hide default cursor on interactive elements too */
+a, button, input, select, textarea {
+  cursor: none !important;
+}
+
+/* Custom cursor - only show on non-touch devices */
+@media (hover: hover) and (pointer: fine) {
+  .custom-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    background: #14532d; /* Solid dark green for maximum visibility */
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background 0.2s;
+  }
+
+  .custom-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 44px;
+    height: 44px;
+    border: 2.5px solid #14532d; /* THICK, SOLID border for light backgrounds */
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease, background 0.3s ease, border-width 0.3s ease;
+  }
+
+  /* Hover state - cursor grows on interactive elements */
+  body.cursor-hover .custom-cursor-dot {
+    width: 0;
+    height: 0;
+  }
+
+  body.cursor-hover .custom-cursor-ring {
+    width: 64px;
+    height: 64px;
+    background: rgba(20, 83, 45, 0.1);
+    border-color: #14532d; /* Keep border solid and thick on hover */
+    border-width: 2.5px;
+  }
+}
+
+/* On touch devices, show default cursor */
+@media (hover: none) {
+  body, a, button, input, select, textarea {
+    cursor: auto;
+  }
+  .custom-cursor-dot,
+  .custom-cursor-ring {
+    display: none;
+  }
+}
+
+/* Remove old mouse spotlight */
 .mouse-spotlight {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(
-    800px circle at var(--mouse-x) var(--mouse-y), 
-    rgba(74, 124, 46, 0.06), 
-    transparent 40%
-  );
-  transition: background 0.1s ease;
+  display: none;
 }
 
-/* Entrance Animations */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  opacity: 0;
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.5s ease-out forwards;
-  opacity: 0;
-}
-
-.animate-scale-in {
-  animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  opacity: 0;
-}
-
-/* Staggered Delays for Grid Items */
-.delay-100 { animation-delay: 0.1s; }
-.delay-200 { animation-delay: 0.2s; }
-.delay-300 { animation-delay: 0.3s; }
-.delay-400 { animation-delay: 0.4s; }
-.delay-500 { animation-delay: 0.5s; }
-.delay-600 { animation-delay: 0.6s; }
-.delay-700 { animation-delay: 0.7s; }
-.delay-800 { animation-delay: 0.8s; }
-
-/* Page Transition Wrapper */
-.page-transition {
-  animation: fadeIn 0.4s ease-out;
-}
-
-/* Accessibility: focus ring */
+/* Clean focus rings */
 *:focus-visible {
-  outline: 3px solid #4a7c2e;
+  outline: 2px solid #16a34a;
   outline-offset: 2px;
-  border-radius: 8px;
+  border-radius: 4px;
 }
 
 /* Hide scrollbar but keep scroll */

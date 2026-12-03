@@ -5,6 +5,7 @@ import { Card } from '@/components/ui/Card';
 import { cropsDatabase } from '@/data/crops-database';
 import { CropCard } from '@/components/crops/CropCard';
 import { WeatherWidget } from '@/components/weather/WeatherWidget';
+import { FarmerSlideshow } from '@/components/home/FarmerSlideshow';
 
 export default function HomePage() {
   const featured = cropsDatabase.slice(0, 4);
@@ -46,10 +47,10 @@ export default function HomePage() {
       color: 'from-blue-400 to-blue-600',
     },
     {
-      href: '/forum',
-      icon: MessageCircle,
-      title: 'Ask an Expert',
-      description: 'Connect with experienced farmers and agronomists to solve your crop problems.',
+      href: '/doctors',
+      icon: Stethoscope,
+      title: 'Consult Experts',
+      description: 'Book consultations with certified agricultural doctors and plant pathologists.',
       color: 'from-purple-400 to-purple-600',
     },
   ];
@@ -57,39 +58,42 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-leaf-600 via-leaf-700 to-leaf-800 text-white">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-10 left-10 text-9xl">🌾</div>
-          <div className="absolute bottom-10 right-10 text-9xl">🌱</div>
-          <div className="absolute top-1/2 left-1/2 text-9xl">🌽</div>
-        </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur px-4 py-2 rounded-full mb-6">
-              <Sprout className="w-5 h-5" />
-              <span className="text-sm font-medium">Your Digital Farming Companion</span>
+      <section className="relative overflow-hidden bg-page-50 border-b border-soil-200/50 py-12 lg:py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          
+          {/* Left Column: Text */}
+          <div className="space-y-8">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-leaf-100 text-leaf-800 text-sm font-medium">
+              <span>🌱</span> Your Digital Farming Companion
             </div>
-            <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl mb-4 leading-tight">
+            
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-soil-900 tracking-tight leading-tight">
               Farm smarter.<br />Grow stronger.
             </h1>
-            <p className="text-lg sm:text-xl text-leaf-100 mb-8 max-w-2xl">
+            
+            <p className="text-lg text-soil-600 max-w-xl leading-relaxed">
               From seed to harvest — get expert guidance on crop selection, disease diagnosis, irrigation planning, and sustainable practices. Built for new and beginning farmers.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/crops">
-                <Button size="lg" className="bg-white text-leaf-800 hover:bg-leaf-50">
-                  Explore Crops <ArrowRight className="w-5 h-5" />
-                </Button>
-              </Link>
-              <Link href="/doctor">
-                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
-                  <Stethoscope className="w-5 h-5" /> Plant Doctor
-                </Button>
-              </Link>
+            
+            <div className="flex flex-col sm:flex-row gap-4">
+              <a href="/crops" className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-leaf-800 text-white font-medium hover:bg-leaf-900 transition-colors">
+                Explore Crops <span className="ml-2">→</span>
+              </a>
+              <a href="/doctor" className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-white border border-soil-300 text-soil-800 font-medium hover:bg-soil-50 transition-colors">
+                <span className="mr-2">🩺</span> Plant Doctor
+              </a>
             </div>
           </div>
+
+          {/* Right Column: Farmer Slideshow */}
+          <div className="hidden lg:flex justify-center items-center relative h-[500px]">
+            <FarmerSlideshow />
+          </div>
+
         </div>
-      </section>
+      </div>
+    </section>
 
       {/* Features */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -123,7 +127,7 @@ export default function HomePage() {
       </section>
 
       {/* Featured Crops */}
-      <section className="bg-white py-16">
+      <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between mb-8">
             <div>

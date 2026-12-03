@@ -4,6 +4,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { MobileNav } from '@/components/layout/MobileNav';
 import { MouseSpotlight } from '@/components/layout/MouseSpotlight';
+import { CustomCursor } from '@/components/layout/CustomCursor';
 
 export const metadata: Metadata = {
   title: 'KrishiGuru — Your Digital Farming Companion',
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen flex flex-col">
         <Header />
         <MouseSpotlight />
+        <CustomCursor />
         <main className="flex-1 pb-20 md:pb-0 relative z-10 page-transition">
           {children}
         </main>

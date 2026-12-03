@@ -9,44 +9,57 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Earthy agricultural palette
+        // Premium warm off-white background (not pure white, not cream)
+        page: {
+          50:  '#fafaf9',  // Main background - warm stone
+          100: '#f5f5f4',
+        },
+        // Deep forest green - trustworthy, professional
         leaf: {
-          50:  '#f0f7ec',
-          100: '#dcebd2',
-          200: '#b8d6a3',
-          300: '#8fbe6e',
-          400: '#6aa647',
-          500: '#4a7c2e',
-          600: '#3a6324',
-          700: '#2d5016',
-          800: '#1f3a0e',
-          900: '#122408',
+          50:  '#f0fdf4',
+          100: '#dcfce7',
+          200: '#bbf7d0',
+          300: '#86efac',
+          400: '#4ade80',
+          500: '#22c55e',
+          600: '#16a34a',
+          700: '#15803d',
+          800: '#166534',
+          900: '#14532d',
         },
+        // Sophisticated slate for text and borders
         soil: {
-          50:  '#faf6f0',
-          100: '#f2e9d8',
-          200: '#e3d1ad',
-          300: '#d0b47c',
-          400: '#b89457',
-          500: '#8b6f47',
-          600: '#6e5636',
-          700: '#534128',
-          800: '#3a2d1c',
-          900: '#241c11',
+          50:  '#f8fafc',
+          100: '#f1f5f9',
+          200: '#e2e8f0',
+          300: '#cbd5e1',
+          400: '#94a3b8',
+          500: '#64748b',
+          600: '#475569',
+          700: '#334155',
+          800: '#1e293b',
+          900: '#0f172a',
         },
-        sun: {
-          400: '#f5c542',
-          500: '#e8a915',
-        },
+        // Accent colors
+        accent: {
+          500: '#0ea5e9',
+          600: '#0284c7',
+        }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Merriweather', 'serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        soft: '0 2px 8px rgba(45, 80, 22, 0.08)',
-        card: '0 4px 16px rgba(45, 80, 22, 0.10)',
+        'xs': '0 1px 2px 0 rgb(0 0 0 / 0.04)',
+        'soft': '0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06)',
+        'card': '0 4px 6px -1px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.06)',
+        'lg': '0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.04)',
       },
+      borderRadius: {
+        'xl': '0.75rem',
+        '2xl': '1rem',
+      }
     },
   },
   plugins: [],

@@ -15,12 +15,12 @@ export function Header() {
     { href: '/crops', label: t.nav.crops },
     { href: '/doctor', label: t.nav.doctor },
     { href: '/schemes', label: 'Schemes' },
-            { href: '/forum', label: 'Forum' },
+            { href: '/doctors', label: 'Doctors' },
     { href: '/academy', label: t.nav.academy },
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-leaf-100">
+    <header className="sticky top-0 z-40 bg-white/70 backdrop-blur-lg border-b border-soil-200/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2 group">
@@ -38,7 +38,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="px-4 py-2 rounded-lg text-sm font-medium text-leaf-700 hover:bg-leaf-50 transition-colors"
+                className="px-3 py-2 text-sm font-medium text-soil-600 hover:text-soil-900 transition-colors"
               >
                 {item.label}
               </Link>
@@ -46,16 +46,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <select
-              value={locale}
-              onChange={(e) => setLocale(e.target.value as Locale)}
-              className="px-3 py-2 rounded-lg border border-leaf-200 bg-white text-sm font-medium text-leaf-700 min-h-[44px]"
-              aria-label="Select language"
-            >
-              {(Object.keys(localeNames) as Locale[]).map((l) => (
-                <option key={l} value={l}>{localeNames[l]}</option>
-              ))}
-            </select>
+            
             <button
               onClick={() => setMenuOpen(!menuOpen)}
               className="md:hidden p-2 rounded-lg hover:bg-leaf-50 min-h-[44px] min-w-[44px] flex items-center justify-center"
@@ -73,7 +64,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="px-4 py-3 rounded-lg text-base font-medium text-leaf-700 hover:bg-leaf-50"
+                className="px-4 py-3 text-base font-medium text-soil-700 hover:bg-soil-50"
               >
                 {item.label}
               </Link>
