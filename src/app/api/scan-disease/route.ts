@@ -1,30 +1,46 @@
 import { NextRequest, NextResponse } from 'next/server';
 import OpenAI from 'openai';
 
-// Groq client (OpenAI-compatible API)
-const groq = new OpenAI({
-  baseURL: 'https://api.groq.com/openai/v1',
-  apiKey: process.env.GROQ_API_KEY,
+// NVIDIA NIM client (OpenAI-compatible API)
+const nvidia = new OpenAI({
+  baseURL: 'https://integrate.api.nvidia.com/v1',
+  apiKey: process.env.NVIDIA_API_KEY,
 });
 
-// NOTE: `openai/gpt-oss-120b` (and every other model currently available on
-// this Groq key) is text-only and rejects image inputs, so it cannot be used
-// for crop-image diagnosis. These are the Groq vision models we try first.
-const GROQ_VISION_MODELS = [
-  'qwen-2.5-vl-32b',
-  'llama-3.2-11b-vision-preview',
+// Vision-language models tried in order. The 120B VL model gives the most
+// detailed image analysis; the 30B "omni" model is a faster fallback.
+const NVIDIA_VISION_MODELS = [
+  'nvidia/nemotron-3.5-super-vl-120b-a12b',
+  'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
 ];
 
-// Reliable vision fallback (Google Gemini) if no Groq vision model is available.
-const GEMINI_MODEL = 'gemini-4-neon';
+// Last-resort fallback (verified working with the configured Gemini key).
+const GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 const SYSTEM_PROMPT =
   'You are an expert agricultural pathologist. Analyze the provided crop image for diseases, pests, or nutrient deficiencies. You MUST respond ONLY in valid JSON format with this exact structure: { "cropIdentified": "string", "diseaseName": "string or Healthy", "cause": "Fungal|Bacterial|Viral|Pest|Nutrient|Healthy", "confidence": "High|Medium|Low", "description": "string", "organicRemedies": ["string"], "chemicalRemedies": ["string"], "preventionTips": ["string"] }';
 
-async function tryGroqVision(modelName: string, imageUrl: string): Promise<string> {
-  console.log(`   → Trying Groq ${modelName}...`);
+function parseResult(text: string) {
+  let clean = text.trim();
+  clean = clean.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
 
-  const completion = await groq.chat.completions.create({
+  try {
+    return JSON.parse(clean);
+  } catch {
+    // Some models wrap the JSON in extra text — extract the object.
+    const start = clean.indexOf('{');
+    const end = clean.lastIndexOf('}');
+    if (start !== -1 && end > start) {
+      return JSON.parse(clean.slice(start, end + 1));
+    }
+    throw new Error('Model did not return valid JSON');
+  }
+}
+
+async function tryNvidiaVision(modelName: string, imageUrl: string): Promise<string> {
+  console.log(`   → Trying NVIDIA ${modelName}...`);
+
+  const completion = await nvidia.chat.completions.create({
     model: modelName,
     messages: [
       { role: 'system', content: SYSTEM_PROMPT },
@@ -37,7 +53,9 @@ async function tryGroqVision(modelName: string, imageUrl: string): Promise<strin
       },
     ],
     temperature: 0.2,
-    response_format: { type: 'json_object' },
+    // These are reasoning models; they need headroom for reasoning tokens
+    // before emitting the final JSON answer.
+    max_tokens: 4000,
   });
 
   return completion.choices[0]?.message?.content || '';
@@ -83,11 +101,6 @@ async function tryGeminiVision(imageBase64: string, mimeType: string): Promise<s
   return text;
 }
 
-function parseResult(text: string) {
-  const cleanText = text.replace(/^```json\n|\n```$/g, '').trim();
-  return JSON.parse(cleanText);
-}
-
 export async function POST(request: NextRequest) {
   try {
     const { imageBase64, mimeType } = await request.json();
@@ -99,23 +112,23 @@ export async function POST(request: NextRequest) {
     const imageUrl = `data:${mimeType || 'image/jpeg'};base64,${imageBase64}`;
     const errors: string[] = [];
 
-    // 1) Try Groq vision models (only if a key is configured).
-    if (process.env.GROQ_API_KEY) {
-      console.log('📡 Starting Groq Vision Analysis...');
-      for (const modelName of GROQ_VISION_MODELS) {
+    // 1) Try NVIDIA vision models (only if a key is configured).
+    if (process.env.NVIDIA_API_KEY) {
+      console.log('📡 Starting NVIDIA Vision Analysis...');
+      for (const modelName of NVIDIA_VISION_MODELS) {
         try {
-          const responseText = await tryGroqVision(modelName, imageUrl);
-          console.log(`   ✅ Success with Groq ${modelName}!`);
-          return NextResponse.json({ ...parseResult(responseText), provider: 'groq', model: modelName });
+          const responseText = await tryNvidiaVision(modelName, imageUrl);
+          console.log(`   ✅ Success with NVIDIA ${modelName}!`);
+          return NextResponse.json({ ...parseResult(responseText), provider: 'nvidia', model: modelName });
         } catch (err: any) {
-          console.error(`   ❌ Groq ${modelName} failed: ${err.message}`);
-          errors.push(`groq/${modelName}: ${err.message}`);
-          if (err.message.includes('401') || err.message.includes('Invalid API Key')) {
+          console.error(`   ❌ NVIDIA ${modelName} failed: ${err.message}`);
+          errors.push(`nvidia/${modelName}: ${err.message}`);
+          if (err.message.includes('401') || err.message.toLowerCase().includes('unauthorized')) {
             return NextResponse.json(
               {
-                error: 'Invalid Groq API Key',
-                details: 'Please check your GROQ_API_KEY in .env.local',
-                help: 'Get a new key at: https://console.groq.com/keys',
+                error: 'Invalid NVIDIA API Key',
+                details: 'Please check your NVIDIA_API_KEY in .env.local',
+                help: 'Get a new key at: https://build.nvidia.com',
               },
               { status: 401 },
             );
@@ -138,7 +151,7 @@ export async function POST(request: NextRequest) {
       {
         error: 'All vision models failed',
         details: errors.join(' | '),
-        help: 'Check Groq status at https://status.groq.com and your GEMINI_API_KEY.',
+        help: 'Check NVIDIA status at https://build.nvidia.com and your GEMINI_API_KEY.',
       },
       { status: 500 },
     );
