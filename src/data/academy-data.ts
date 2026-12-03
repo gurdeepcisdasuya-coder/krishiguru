@@ -10,7 +10,7 @@ export interface Article {
   category: 'Soil' | 'Water' | 'Pests' | 'Basics' | 'Safety' | 'Tools';
   emoji: string;
   readTime: string;
-  level: 'Beginner' | 'Intermediate';
+  level: 'Beginner' | 'Intermediate' | 'Advanced';
   summary: string;
   content: string[];
   youtubeId?: string; // YouTube video ID for embedded tutorial

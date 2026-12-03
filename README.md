@@ -24,7 +24,7 @@ KrishiGuru brings crop knowledge, AI-powered disease diagnosis, irrigation/ferti
 - **🌾 Farmer Story Slideshow** — A rotating gallery of farmer photos in the home hero that automatically cycles every 60 seconds.
 - **🌦️ Weather Widget** — Weather-based farming hints right on the home page.
 - **🌐 i18n scaffolding** — Translation structure for English and Hindi (with placeholders for Punjabi, Telugu, Tamil, and Marathi).
-- **📱 Mobile-first & PWA-ready** — Responsive layout, mobile navigation, web manifest, and static export support (ready for Capacitor APK wrapping).
+- **📱 Mobile-first & PWA-ready** — Responsive layout, mobile navigation, and a web manifest. Deployed on Vercel with serverless API routes (static export can be re-enabled for Capacitor APK wrapping).
 - **🎨 Polished design system** — Warm stone background, deep forest-green and slate palette, restyled buttons/cards, subtle entrance animations, and a custom animated cursor on desktop.
 - **🔖 Bookmarks** — Save crops for quick access.
 
@@ -40,7 +40,7 @@ KrishiGuru brings crop knowledge, AI-powered disease diagnosis, irrigation/ferti
 | State | Zustand (with `localStorage` persistence) |
 | AI | Google Gemini API |
 | Utilities | date-fns, clsx |
-| Build | Static export (`output: 'export'`) |
+| Deployment | Vercel (serverless API routes) |
 
 ---
 
